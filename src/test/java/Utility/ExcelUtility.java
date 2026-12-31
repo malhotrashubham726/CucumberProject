@@ -6,10 +6,12 @@ import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 
 public class ExcelUtility {
     FileInputStream fis;
+    FileOutputStream fos;
     XSSFWorkbook wb;
     XSSFSheet sheet;
     XSSFRow row;
@@ -36,11 +38,43 @@ public class ExcelUtility {
         return lastCell;
     }
 
-    public void getData() {
+    public String getData(String path, String sheetName, int rowNum, int cellNum) throws IOException {
+        fis = new FileInputStream(path);
+        wb = new XSSFWorkbook(fis);
+        sheet = wb.getSheet(sheetName);
 
+        String data = sheet.getRow(rowNum).getCell(cellNum).toString();
+
+        fis.close();
+        return data;
     }
 
-    public void setData() {
+    public void setData(String path, String sheetName, int rowNum, int cellNum, String cellValue) throws IOException {
+        fis = new FileInputStream(path);
+        wb = new XSSFWorkbook(fis);
+        sheet = wb.getSheet(sheetName);
 
+        if(sheet.getRow(rowNum) == null) {
+            row = sheet.createRow(rowNum);
+        }
+
+        else {
+            row = sheet.getRow(rowNum);
+        }
+
+        if(row.getCell(cellNum) == null) {
+            cell = row.createCell(cellNum);
+        }
+
+        else {
+            cell = row.getCell(cellNum);
+        }
+
+        cell.setCellValue(cellValue);
+        fis.close();
+
+        fos = new FileOutputStream(path);
+        wb.write(fos);
+        fos.close();
     }
 }
