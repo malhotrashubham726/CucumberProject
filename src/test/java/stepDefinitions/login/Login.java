@@ -7,14 +7,18 @@ import io.cucumber.java.en.When;
 import pageObjects.Dashboard;
 import pageObjects.LoginPage;
 import stepDefinitions.base.BaseClass;
+import stepDefinitions.base.DriverFactory;
 
 public class Login extends BaseClass {
     @Given("Navigate to {string}")
     public void navigateTo(String url) {
-        initialize();
+        driver = DriverFactory.getDriver();
         driver.get(url);
+
         loginPage=new LoginPage(driver);
         dashboard=new Dashboard(driver);
+
+        sa.assertEquals(true, loginPage.isLoginPageVisible());
     }
 
     @When("User enters Username {string}")
