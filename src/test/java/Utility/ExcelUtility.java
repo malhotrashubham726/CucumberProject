@@ -1,5 +1,6 @@
 package Utility;
 
+import org.apache.poi.ss.usermodel.DataFormatter;
 import org.apache.poi.xssf.usermodel.XSSFCell;
 import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
@@ -43,7 +44,10 @@ public class ExcelUtility {
         wb = new XSSFWorkbook(fis);
         sheet = wb.getSheet(sheetName);
 
-        String data = sheet.getRow(rowNum).getCell(cellNum).toString();
+        DataFormatter dataFormat = new DataFormatter();
+        String data = dataFormat.formatCellValue(sheet.getRow(rowNum).getCell(cellNum));
+
+//        String data = sheet.getRow(rowNum).getCell(cellNum).toString();
 
         fis.close();
         return data;
